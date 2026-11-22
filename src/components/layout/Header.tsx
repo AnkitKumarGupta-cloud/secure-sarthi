@@ -29,7 +29,7 @@ export function Header() {
         ? 'products'
         : route.name === 'claims'
           ? 'claims'
-          : route.name === 'about'
+          : route.name === 'about' || route.name === 'blog' || route.name === 'post'
             ? 'about'
             : route.name === 'contact'
               ? 'contact'

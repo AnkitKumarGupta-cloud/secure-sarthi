@@ -1,6 +1,7 @@
 import { BRAND, LEGAL_DOCS, PLANS, type PlanId } from './content'
 import { PLAN_DETAILS } from './planPages'
 import { CLAIM_FAQS } from './siteContent'
+import { BLOG_POSTS, findPost } from './blog'
 import { NAMED_PLANS, findNamedPlan } from './namedPlans'
 import type { Route } from '../lib/router'
 
@@ -21,6 +22,7 @@ export interface PageMeta {
   crumbs: Array<{ name: string; path: string }>
   faqs?: Array<{ q: string; a: string }>
   noindex?: boolean
+  article?: { headline: string; published: string; modified: string }
 }
 
 const HOME_CRUMB = { name: 'Home', path: '/' }
@@ -41,6 +43,10 @@ export function pathFor(route: Route): string {
       return '/about'
     case 'contact':
       return '/contact'
+    case 'blog':
+      return '/blog'
+    case 'post':
+      return `/blog/${route.slug}`
     case 'legal':
       return `/legal/${route.doc}`
     default:
@@ -92,7 +98,7 @@ export function metaFor(route: Route): PageMeta {
     case 'claims':
       return {
         path: '/claims',
-        title: `LIC Claim Help: Process, Documents & Status | ${SITE.name}`,
+        title: `LIC Claim Help in ${SITE.locality}: Process, Documents & Status | ${SITE.name}`,
         description:
           'How to make an LIC claim, the documents you need, how to check claim status and what to do if a claim is rejected. Personal help from an authorized agent.',
         crumbs: [HOME_CRUMB, { name: 'Claims', path: '/claims' }],
@@ -101,19 +107,37 @@ export function metaFor(route: Route): PageMeta {
     case 'about':
       return {
         path: '/about',
-        title: `About ${SITE.name} | Your Authorized LIC Agent`,
+        title: `About ${SITE.name} | Your Authorized LIC Agent in ${SITE.locality}`,
         description:
-          'About Secure Sarthi: an independent advisory run by an authorized LIC agent who stays with you from choosing a plan to settling a claim.',
+          `About Secure Sarthi: an independent advisory run by an authorized LIC agent in ${SITE.locality} who stays with you from choosing a plan to settling a claim.`,
         crumbs: [HOME_CRUMB, { name: 'About', path: '/about' }],
       }
     case 'contact':
       return {
         path: '/contact',
-        title: `Contact ${SITE.name} | Call or WhatsApp an LIC Agent`,
+        title: `Contact ${SITE.name} | Call or WhatsApp an LIC Agent in ${SITE.locality}`,
         description:
-          'Call, WhatsApp or email Secure Sarthi for LIC plan advice, premium help, revival, nominations, loans and claims support.',
+          `Call, WhatsApp or email Secure Sarthi, an LIC agent in ${SITE.locality}, for plan advice, premium help, revival, nominations, loans and claims support.`,
         crumbs: [HOME_CRUMB, { name: 'Contact', path: '/contact' }],
       }
+    case 'blog':
+      return {
+        path: '/blog',
+        title: `LIC Insurance Guides & Tips from an LIC Agent in ${SITE.locality} | ${SITE.name}`,
+        description: `Plain-word LIC guides: how to revive a lapsed policy, change a nominee, take a loan against a policy, pay premiums online and choose between plans. From an LIC agent in ${SITE.locality}.`,
+        crumbs: [HOME_CRUMB, { name: 'Blog', path: '/blog' }],
+      }
+    case 'post': {
+      const post = findPost(route.slug)!
+      return {
+        path: `/blog/${post.slug}`,
+        title: `${post.seoTitle} | ${SITE.name}`,
+        description: post.description,
+        crumbs: [HOME_CRUMB, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }],
+        faqs: post.faqs,
+        article: { headline: post.title, published: post.published, modified: post.modified },
+      }
+    }
     case 'legal': {
       const doc = LEGAL_DOCS[route.doc]
       return {
@@ -144,6 +168,8 @@ export function allRoutes(): Route[] {
     { name: 'claims' },
     { name: 'about' },
     { name: 'contact' },
+    { name: 'blog' },
+    ...BLOG_POSTS.map((b) => ({ name: 'post', slug: b.slug }) as Route),
     ...(Object.keys(LEGAL_DOCS) as Array<keyof typeof LEGAL_DOCS>).map((doc) => ({ name: 'legal', doc }) as Route),
   ]
 }
@@ -178,6 +204,21 @@ export function jsonLd(meta: PageMeta): object[] {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: meta.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absolute(c.path) })),
+    })
+  }
+  if (meta.article) {
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: meta.article.headline,
+      description: meta.description,
+      datePublished: meta.article.published,
+      dateModified: meta.article.modified,
+      inLanguage: 'en-IN',
+      mainEntityOfPage: absolute(meta.path),
+      image: absolute(SITE.image),
+      author: { '@type': 'Organization', '@id': `${SITE.url}/#agency`, name: SITE.name, url: SITE.url },
+      publisher: { '@type': 'Organization', '@id': `${SITE.url}/#agency`, name: SITE.name, url: SITE.url },
     })
   }
   if (meta.faqs?.length) {

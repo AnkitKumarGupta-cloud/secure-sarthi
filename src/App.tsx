@@ -5,6 +5,8 @@ import { Header } from './components/layout/Header'
 import { SearchPalette } from './components/layout/SearchPalette'
 import { AboutPage } from './pages/AboutPage'
 import { ClaimsPage } from './pages/ClaimsPage'
+import { BlogPage } from './pages/BlogPage'
+import { BlogPostPage } from './pages/BlogPostPage'
 import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
 import { LegalPage } from './pages/LegalPage'
@@ -33,6 +35,10 @@ function Page() {
       return <AboutPage />
     case 'contact':
       return <ContactPage />
+    case 'blog':
+      return <BlogPage />
+    case 'post':
+      return <BlogPostPage slug={route.slug} />
     case 'legal':
       return <LegalPage doc={route.doc} />
     default:
@@ -42,7 +48,7 @@ function Page() {
 
 function Shell() {
   const route = useRoute()
-  const key = route.name === 'plan' ? `plan-${route.id}` : route.name === 'legal' ? `legal-${route.doc}` : route.name === 'named' ? `named-${route.slug}` : route.name
+  const key = route.name === 'plan' ? `plan-${route.id}` : route.name === 'legal' ? `legal-${route.doc}` : route.name === 'named' ? `named-${route.slug}` : route.name === 'post' ? `post-${route.slug}` : route.name
   // Fade pages in only when moving between them. On first load the content is already in the HTML and should show at once.
   const firstKey = useRef(key)
   const navigated = useRef(false)

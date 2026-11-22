@@ -153,12 +153,13 @@ export const CLAIM_DOCUMENTS = [
   },
 ]
 
-export type AboutLinkId = 'story' | 'why' | 'services' | 'contact'
+export type AboutLinkId = 'story' | 'why' | 'services' | 'blog' | 'contact'
 
 export const ABOUT_LINKS: Array<{ id: AboutLinkId; title: string; blurb: string; icon: LucideIcon; to: string }> = [
   { id: 'story', title: 'About me', blurb: 'Who I am and how I work', icon: Building2, to: '/about' },
   { id: 'why', title: 'Why work with me', blurb: 'One person, start to finish', icon: BadgeCheck, to: '/about?section=why' },
   { id: 'services', title: 'Services', blurb: 'Help before and after you buy', icon: Users, to: '/?section=services' },
+  { id: 'blog', title: 'Blog', blurb: 'LIC guides in plain words', icon: BookOpenCheck, to: '/blog' },
   { id: 'contact', title: 'Contact', blurb: 'Call, WhatsApp or email', icon: Headset, to: '/contact' },
 ]
 

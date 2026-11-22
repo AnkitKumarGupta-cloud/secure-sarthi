@@ -1,6 +1,7 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react'
-import { ArrowRight, Calculator, CornerDownLeft, FileQuestion, Info, Search, ShieldCheck, Users } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, Calculator, CornerDownLeft, FileQuestion, Info, Search, ShieldCheck, Users } from 'lucide-react'
 import { CLAIM_TOPICS, PLANS } from '../../data/content'
+import { BLOG_POSTS } from '../../data/blog'
 import { cn } from '../../lib/hooks'
 import { PLAN_DETAILS } from '../../data/planPages'
 import { useRouter } from '../../lib/router'
@@ -92,6 +93,15 @@ export function SearchPalette() {
         icon: Users,
         run: () => navigate('/?section=services'),
       },
+      ...BLOG_POSTS.map((b) => ({
+        id: `blog-${b.slug}`,
+        title: b.seoTitle,
+        hint: b.category,
+        group: 'Help' as const,
+        keywords: `blog guide ${b.title} ${b.description}`,
+        icon: BookOpenCheck,
+        run: () => navigate(`/blog/${b.slug}`),
+      })),
       ...CLAIM_TOPICS.map((t) => ({
         id: `claim-${t.id}`,
         title: t.title,

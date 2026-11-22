@@ -58,6 +58,7 @@ const links = [
   ['/', 'Home'],
   ['/plans', 'LIC plans'],
   ['/claims', 'Claims help'],
+  ['/blog', 'Blog'],
   ['/about', 'About'],
   ['/contact', 'Contact'],
 ]
@@ -74,7 +75,11 @@ for (const route of seo.allRoutes()) {
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'index.html'), html)
   const legal = route.name === 'legal'
-  urls.push({ loc: seo.absolute(meta.path), priority: meta.path === '/' ? '1.0' : legal ? '0.2' : route.name === 'plan' || route.name === 'named' ? '0.9' : '0.7' })
+  urls.push({
+    loc: seo.absolute(meta.path),
+    lastmod: meta.article?.modified ?? today,
+    priority: meta.path === '/' ? '1.0' : legal ? '0.2' : route.name === 'plan' || route.name === 'named' ? '0.9' : route.name === 'post' || route.name === 'blog' ? '0.8' : '0.7',
+  })
 }
 
 const nf = seo.metaFor({ name: 'notfound' })
@@ -83,7 +88,7 @@ writeFileSync(join(dist, '404.html'), render(nf, fallbackFor(nf)))
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><priority>${u.priority}</priority></url>`)
+    .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`)
     .join('\n')}\n</urlset>\n`,
 )
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${seo.SITE.url}/sitemap.xml\n`)

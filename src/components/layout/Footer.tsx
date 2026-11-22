@@ -61,6 +61,7 @@ export function Footer() {
             <FLink to="/plans">All plans</FLink>
             <FLink to="/?section=calculator">Premium Calculator</FLink>
             <FLink to="/about">About me</FLink>
+            <FLink to="/blog">Blog</FLink>
             <FLink to="/?section=services">Services</FLink>
             <FLink to="/contact">Contact</FLink>
           </Col>

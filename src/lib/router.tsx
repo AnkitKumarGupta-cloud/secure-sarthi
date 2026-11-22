@@ -14,6 +14,7 @@ import { CLAIM_TOPICS, LEGAL_DOCS, PLANS, type ClaimTopicId, type LegalDocId, ty
 import { scrollToSection } from './hooks'
 import { applyMeta, metaFor } from '../data/seo'
 import { findNamedPlan } from '../data/namedPlans'
+import { findPost } from '../data/blog'
 
 /**
  * A tiny router. The live site uses real paths (`/plans/endowment`) so every page can be indexed.
@@ -30,6 +31,8 @@ export type Route =
   | { name: 'claims'; topic?: ClaimTopicId }
   | { name: 'about' }
   | { name: 'contact' }
+  | { name: 'blog' }
+  | { name: 'post'; slug: string }
   | { name: 'legal'; doc: LegalDocId }
   | { name: 'notfound' }
 
@@ -49,6 +52,8 @@ function parse(raw: string): { route: Route; section: string | null } {
     route = { name: 'claims', topic: b as ClaimTopicId }
   else if (a === 'about' && parts.length === 1) route = { name: 'about' }
   else if (a === 'contact' && parts.length === 1) route = { name: 'contact' }
+  else if (a === 'blog' && parts.length === 1) route = { name: 'blog' }
+  else if (a === 'blog' && parts.length === 2 && findPost(b)) route = { name: 'post', slug: b }
   else if (a === 'legal' && parts.length === 2 && b in LEGAL_DOCS) route = { name: 'legal', doc: b as LegalDocId }
   return { route, section }
 }
@@ -59,6 +64,7 @@ function routeKey(route: Route) {
   if (route.name === 'plan') return `plan:${route.id}`
   if (route.name === 'legal') return `legal:${route.doc}`
   if (route.name === 'named') return `named:${route.slug}`
+  if (route.name === 'post') return `post:${route.slug}`
   return route.name
 }
 

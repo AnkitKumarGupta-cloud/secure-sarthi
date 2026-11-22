@@ -6,6 +6,7 @@ import { Services } from '../components/sections/Services'
 import { GoalPicker } from '../components/sections/GoalPicker'
 import { ClientVoices } from '../components/sections/ClientVoices'
 import { Trust } from '../components/sections/Trust'
+import { LatestGuides } from '../components/sections/LatestGuides'
 
 export function HomePage() {
   return (
@@ -18,6 +19,7 @@ export function HomePage() {
       <Journey />
       <ClientVoices />
       <Services />
+      <LatestGuides />
     </>
   )
 }
