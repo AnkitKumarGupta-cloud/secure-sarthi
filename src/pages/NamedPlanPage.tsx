@@ -1,7 +1,7 @@
 import { ArrowRight, Check, ExternalLink, X } from 'lucide-react'
 import { PLANS } from '../data/content'
 import { art } from '../data/images'
-import { findNamedPlan, namedPlansIn, officialListFor } from '../data/namedPlans'
+import { findNamedPlan, namedPlansIn, officialSourceFor } from '../data/namedPlans'
 import { ButtonLink } from '../components/ui/Button'
 import { Band, Faq, Note, PageHero, SectionHeading } from '../components/ui/Page'
 import { FadeUp, StaggerDiv, StaggerDl, StaggerLi, StaggerOl } from '../components/ui/Reveal'
@@ -108,8 +108,8 @@ export function NamedPlanPage({ slug }: { slug: string }) {
         <Note className="mt-6">
           This page summarises the plan in my own words from LIC’s public information (plan {p.planNo}, UIN {p.uin}). It is not an offer or a
           quotation. The brochure and policy document issued by LIC are the final authority.{' '}
-          <a href={officialListFor(p)} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-brand-deep underline underline-offset-2">
-            See LIC’s plan list <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+          <a href={officialSourceFor(p)} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-brand-deep underline underline-offset-2">
+            {p.officialUrl ? 'See LIC’s official plan documents' : 'See LIC’s plan list'} <ExternalLink className="h-3.5 w-3.5" aria-hidden />
           </a>
         </Note>
       </Band>

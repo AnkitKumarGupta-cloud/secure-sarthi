@@ -153,8 +153,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     related: [
-      { label: 'How to make an LIC claim', to: '/claims/process' },
-      { label: 'Claim documents checklist', to: '/claims/documents' },
+      { label: 'How to make an LIC claim', to: '/claims#claim-process' },
+      { label: 'Claim documents checklist', to: '/claims#claim-documents' },
     ],
   },
   {
@@ -346,7 +346,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     related: [
       { label: 'Revive a lapsed policy', to: '/blog/revive-lapsed-lic-policy' },
-      { label: 'Claim status help', to: '/claims/track' },
+      { label: 'Claim status help', to: '/claims#claim-track' },
     ],
   },
 ]

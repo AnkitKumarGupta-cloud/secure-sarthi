@@ -53,11 +53,11 @@ export function ClaimsPage() {
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Claims' }]}
         eyebrow="Claims"
-        title="When you need it most, I help you through"
-        lead="A claim is the moment a policy proves its worth. Here is what happens, what to keep ready and how I help you through it, even if I was not your original agent."
+        title="LIC Claims Help in Bengaluru"
+        lead="Find out how to file a claim, which documents to have ready and how to check its status. I can help even if you bought your policy through another agent."
         actions={
           <>
-            <ButtonLink to="/claims/process" size="lg" arrow>
+            <ButtonLink to="/claims#claim-process" size="lg" arrow>
               How to make a claim
             </ButtonLink>
             <ButtonLink to="/contact" size="lg" variant="outline">

@@ -152,7 +152,7 @@ export function ContactPage() {
       <PageHero
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
         eyebrow="Contact us"
-        title="Talk to someone who will explain first"
+        title="Contact an LIC Agent in Bengaluru"
         lead="Choosing life insurance is a big decision. Call or message me, or leave your number and I will call you back at a time that suits you."
       />
       <Band className="!pt-4">

@@ -66,7 +66,6 @@ const nav = `<nav>${links.map(([p, n]) => `<a href="${p}">${n}</a>`).join(' · '
 const fallbackFor = (meta) =>
   `<main><h1>${esc(meta.title.split(' | ')[0])}</h1><p>${esc(meta.description)}</p>${nav}<p>This site works best with JavaScript turned on.</p></main>`
 
-const today = new Date().toISOString().slice(0, 10)
 const urls = []
 for (const route of seo.allRoutes()) {
   const meta = seo.metaFor(route)
@@ -74,11 +73,9 @@ for (const route of seo.allRoutes()) {
   const dir = meta.path === '/' ? dist : join(dist, meta.path)
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'index.html'), html)
-  const legal = route.name === 'legal'
   urls.push({
     loc: seo.absolute(meta.path),
-    lastmod: meta.article?.modified ?? today,
-    priority: meta.path === '/' ? '1.0' : legal ? '0.2' : route.name === 'plan' || route.name === 'named' ? '0.9' : route.name === 'post' || route.name === 'blog' ? '0.8' : '0.7',
+    lastmod: meta.article?.modified,
   })
 }
 
@@ -88,7 +85,7 @@ writeFileSync(join(dist, '404.html'), render(nf, fallbackFor(nf)))
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`)
+    .map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`)
     .join('\n')}\n</urlset>\n`,
 )
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${seo.SITE.url}/sitemap.xml\n`)

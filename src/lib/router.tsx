@@ -38,8 +38,9 @@ export type Route =
 
 function parse(raw: string): { route: Route; section: string | null } {
   if (!raw.startsWith('/')) return { route: { name: 'home' }, section: null }
-  const [pathPart, query = ''] = raw.split('?')
-  const section = new URLSearchParams(query).get('section')
+  const [pathAndQuery, fragment] = raw.split('#', 2)
+  const [pathPart, query = ''] = pathAndQuery.split('?')
+  const section = fragment || new URLSearchParams(query).get('section')
   const parts = pathPart.split('/').filter(Boolean)
   const [a, b] = parts
   let route: Route = { name: 'notfound' }
@@ -75,7 +76,10 @@ function sectionTarget(route: Route, section: string | null): { id: string; focu
     return { id: section, focus: focus[section] }
   }
   if (route.name === 'plan' && section) return { id: `plan-${section}`, focus: section === 'calculator' ? '#calc-age, #mb-amount, #annuity-amount, #amritbaal-amount' : 'h2' }
-  if (route.name === 'claims' && route.topic) return { id: `claim-${route.topic}`, focus: 'h2' }
+  if (route.name === 'claims') {
+    const topic = route.topic ?? CLAIM_TOPICS.find((item) => section === `claim-${item.id}`)?.id
+    if (topic) return { id: `claim-${topic}`, focus: 'h2' }
+  }
   if (route.name === 'about' && section) return { id: `about-${section}`, focus: 'h2' }
   return null
 }
@@ -91,7 +95,7 @@ const readLoc = () => {
   if (typeof window === 'undefined') return '/'
   if (HASH_MODE) return window.location.hash.replace(/^#/, '') || '/'
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  return path + window.location.search
+  return path + window.location.search + window.location.hash
 }
 
 export function RouterProvider({ children, url }: { children: ReactNode; url?: string }) {
@@ -113,7 +117,7 @@ export function RouterProvider({ children, url }: { children: ReactNode; url?: s
     try {
       if (HASH_MODE) {
         if (window.location.hash !== `#${to}`) window.location.hash = to
-      } else if (window.location.pathname + window.location.search !== to) {
+      } else if (readLoc() !== to) {
         window.history.pushState(null, '', to)
       }
     } catch {

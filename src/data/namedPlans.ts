@@ -18,6 +18,8 @@ export interface NamedPlan {
   category: PlanId
   /** Short plain-words description of the plan type. */
   kind: string
+  searchTopic: string
+  officialUrl?: string
   lead: string
   facts: Array<{ label: string; value: string; note?: string }>
   how: string[]
@@ -34,7 +36,8 @@ const LIC_LIST: Record<PlanId, string> = {
   child: 'https://licindia.in/money-back-plans',
 }
 
-export const officialListFor = (p: NamedPlan) => (p.slug === 'jeevan-umang' ? 'https://licindia.in/whole-life-plans' : LIC_LIST[p.category])
+export const officialSourceFor = (p: NamedPlan) =>
+  p.officialUrl ?? (p.slug === 'jeevan-umang' ? 'https://licindia.in/whole-life-plans' : LIC_LIST[p.category])
 
 export const NAMED_PLANS: NamedPlan[] = [
   /* ---------------------------------------------------------------- endowment */
@@ -46,6 +49,7 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N279V03',
     category: 'endowment',
     kind: 'Endowment plan with life cover that continues after maturity',
+    searchTopic: 'Life Cover After Maturity',
     lead: 'Save for a goal with bonuses on top, and keep a life cover of the basic sum assured even after the policy matures.',
     facts: [
       { label: 'Entry age', value: '18–50 years' },
@@ -87,6 +91,8 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N304V03',
     category: 'endowment',
     kind: 'Limited-premium endowment plan',
+    searchTopic: 'Premium Terms & Maturity',
+    officialUrl: 'https://web.licindia.in/en/web/guest/lic-s-jeevan-labh-plan-736-512n304v03',
     lead: 'Pay for 10, 15 or 16 years while your cover and bonuses run for 16, 21 or 25 years. One of LIC’s most popular savings plans.',
     facts: [
       { label: 'Entry age', value: '8–59 years', note: 'Upper age depends on the term' },
@@ -126,6 +132,7 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N278V03',
     category: 'moneyback',
     kind: 'Money back plan with payouts every five years',
+    searchTopic: 'Payout Schedule',
     lead: 'Receive 15% of the sum assured every five years, and the rest with bonuses at the end of 25 years, while you stay covered throughout.',
     facts: [
       { label: 'Entry age', value: '13–45 years' },
@@ -165,6 +172,7 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N296V03',
     category: 'child',
     kind: 'Child plan with payouts at ages 18, 20 and 22',
+    searchTopic: 'Child Benefit Payouts',
     lead: 'Plan for college and early career costs: the policy pays 20% of the sum assured when your child turns 18, 20 and 22, and the rest with bonuses at 25.',
     facts: [
       { label: 'Child’s age at entry', value: '0–12 years' },
@@ -203,6 +211,7 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N299V03',
     category: 'child',
     kind: 'Child plan with yearly payouts from age 20 to 24',
+    searchTopic: 'Child Payout Options',
     lead: 'Choose how much your child receives each year from age 20 to 24, and how much comes at 25. Premiums end when the child turns 20.',
     facts: [
       { label: 'Child’s age at entry', value: '30 days–12 years' },
@@ -242,6 +251,7 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N338V08',
     category: 'pension',
     kind: 'Single-premium deferred pension plan',
+    searchTopic: 'Deferred Annuity Options',
     lead: 'Pay once now and lock in a guaranteed pension that starts a few years later, for yourself alone or for you and your spouse.',
     facts: [
       { label: 'Entry age', value: '30–79 years' },
@@ -279,6 +289,7 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N342V05',
     category: 'pension',
     kind: 'Single-premium immediate pension plan',
+    searchTopic: 'Immediate Annuity Options',
     lead: 'A simple, standard pension: pay once and start receiving income right away for life, with your money returned to your family afterwards.',
     facts: [
       { label: 'Entry age', value: '40–80 years' },
@@ -315,6 +326,7 @@ export const NAMED_PLANS: NamedPlan[] = [
     uin: '512N312V03',
     category: 'pension',
     kind: 'Whole life plan with yearly income until age 100',
+    searchTopic: 'Annual Payouts & Life Cover',
     lead: 'Pay for 15 to 30 years, then receive 8% of the sum assured every year for life, with cover until age 100 and a lump sum at the end.',
     facts: [
       { label: 'Yearly income', value: '8% of sum assured', note: 'From the end of the premium term' },

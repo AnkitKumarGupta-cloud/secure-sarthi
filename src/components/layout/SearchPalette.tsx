@@ -109,7 +109,7 @@ export function SearchPalette() {
         group: 'Help' as const,
         keywords: 'claim settlement nominee documents death maturity',
         icon: t.icon,
-        run: () => navigate(`/claims/${t.id}`),
+        run: () => navigate(`/claims#claim-${t.id}`),
       })),
       {
         id: 'faq',

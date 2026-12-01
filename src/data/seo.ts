@@ -59,9 +59,9 @@ export function metaFor(route: Route): PageMeta {
     case 'home':
       return {
         path: '/',
-        title: `${SITE.name} | LIC Agent in ${SITE.locality}, Independent LIC Advisor`,
+        title: `LIC Agent in ${SITE.locality} | ${SITE.name}`,
         description:
-          `Authorized LIC agent in ${SITE.locality}. Compare endowment, money-back, pension and child plans, estimate premiums and get claims help, by call or WhatsApp.`,
+          `Talk to an authorized LIC agent in ${SITE.locality}. Compare plans, estimate premiums and get help with existing policies or claims by phone or WhatsApp.`,
         crumbs: [],
       }
     case 'plans':
@@ -89,7 +89,7 @@ export function metaFor(route: Route): PageMeta {
       const short = n.name.replace('LIC’s ', '')
       return {
         path: `/plans/${n.slug}`,
-        title: `LIC ${short} Plan ${n.planNo}: Benefits, Eligibility & Details | ${SITE.name}`,
+        title: `LIC ${short} (${n.planNo}): ${n.searchTopic} | ${SITE.name}`,
         description: `LIC ${short} (Plan ${n.planNo}${n.oldPlanNo ? `, earlier ${n.oldPlanNo}` : ''}) in plain words: ${n.kind.toLowerCase()}, entry age, term, benefits and FAQs. Advice from an LIC agent in ${SITE.locality}.`,
         crumbs: [HOME_CRUMB, { name: 'Plans', path: '/plans' }, { name: cat.title, path: `/plans/${cat.id}` }, { name: short, path: `/plans/${n.slug}` }],
         faqs: n.faqs,
@@ -98,7 +98,7 @@ export function metaFor(route: Route): PageMeta {
     case 'claims':
       return {
         path: '/claims',
-        title: `LIC Claim Help in ${SITE.locality}: Process, Documents & Status | ${SITE.name}`,
+        title: `LIC Claims Help in ${SITE.locality} | ${SITE.name}`,
         description:
           'How to make an LIC claim, the documents you need, how to check claim status and what to do if a claim is rejected. Personal help from an authorized agent.',
         crumbs: [HOME_CRUMB, { name: 'Claims', path: '/claims' }],
@@ -115,7 +115,7 @@ export function metaFor(route: Route): PageMeta {
     case 'contact':
       return {
         path: '/contact',
-        title: `Contact ${SITE.name} | Call or WhatsApp an LIC Agent in ${SITE.locality}`,
+        title: `Contact an LIC Agent in ${SITE.locality} | ${SITE.name}`,
         description:
           `Call, WhatsApp or email Secure Sarthi, an LIC agent in ${SITE.locality}, for plan advice, premium help, revival, nominations, loans and claims support.`,
         crumbs: [HOME_CRUMB, { name: 'Contact', path: '/contact' }],

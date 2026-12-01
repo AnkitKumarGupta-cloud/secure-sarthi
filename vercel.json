@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/claims/process", "destination": "/claims#claim-process", "permanent": true },
+    { "source": "/claims/documents", "destination": "/claims#claim-documents", "permanent": true },
+    { "source": "/claims/track", "destination": "/claims#claim-track", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

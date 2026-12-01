@@ -142,7 +142,7 @@ export function Header() {
                     }
                     title={t.title}
                     blurb={t.blurb}
-                    to={`/claims/${t.id}`}
+                    to={`/claims#claim-${t.id}`}
                     onSelect={close}
                   />
                 ))}

@@ -75,8 +75,9 @@ export function Footer() {
           </Col>
 
           <Col title="Claims">
+            <FLink to="/claims">LIC claims help</FLink>
             {CLAIM_TOPICS.map((t) => (
-              <FLink key={t.id} to={`/claims/${t.id}`}>
+              <FLink key={t.id} to={`/claims#claim-${t.id}`}>
                 {t.title}
               </FLink>
             ))}

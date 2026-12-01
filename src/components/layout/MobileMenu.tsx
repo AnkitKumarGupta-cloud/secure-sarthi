@@ -134,7 +134,7 @@ function Panel({ onClose }: { onClose: () => void }) {
             </TopItem>
             <Group id="m-claims" title="Claims">
               {CLAIM_TOPICS.map((t) => (
-                <SubItem key={t.id} to={`/claims/${t.id}`} onClick={() => close.current()}>
+                <SubItem key={t.id} to={`/claims#claim-${t.id}`} onClick={() => close.current()}>
                   <t.icon className="h-5 w-5 text-brand" aria-hidden />
                   {t.title}
                 </SubItem>
