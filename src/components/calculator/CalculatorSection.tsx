@@ -13,7 +13,7 @@ function CalculatorStage() {
         className="absolute aspect-square h-[92%] rounded-full bg-[radial-gradient(closest-side,rgba(96,176,255,0.5),rgba(96,176,255,0)_72%)]"
       />
       <img
-        {...art('calculator', '(min-width: 1024px) 440px, 90vw')}
+        {...art('calculator', '(min-width: 1280px) 300px, (min-width: 1024px) 270px, (min-width: 640px) 320px, min(280px, calc(100vw - 72px))')}
         alt=""
         loading="lazy"
         decoding="async"

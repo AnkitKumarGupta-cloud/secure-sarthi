@@ -1,8 +1,7 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
-import { SearchPalette } from './components/layout/SearchPalette'
 import { AboutPage } from './pages/AboutPage'
 import { ClaimsPage } from './pages/ClaimsPage'
 import { BlogPage } from './pages/BlogPage'
@@ -16,7 +15,27 @@ import { NamedPlanPage } from './pages/NamedPlanPage'
 import { PlansIndex } from './pages/PlansIndex'
 import { MobileActionBar, ScrollProgress, WhatsAppFab } from './components/ui/Motion'
 import { RouterProvider, useRoute } from './lib/router'
-import { UIProvider } from './state/ui'
+import { UIProvider, useUI } from './state/ui'
+
+const SearchPalette = lazy(() =>
+  import('./components/layout/SearchPalette').then(({ SearchPalette }) => ({ default: SearchPalette })),
+)
+
+function SiteSearch() {
+  const { searchOpen } = useUI()
+  const [hasOpened, setHasOpened] = useState(false)
+
+  useEffect(() => {
+    if (searchOpen) setHasOpened(true)
+  }, [searchOpen])
+
+  if (!searchOpen && !hasOpened) return null
+  return (
+    <Suspense fallback={null}>
+      <SearchPalette />
+    </Suspense>
+  )
+}
 
 function Page() {
   const route = useRoute()
@@ -87,7 +106,7 @@ export default function App({ url }: { url?: string } = {}) {
           <Shell />
           <WhatsAppFab />
           <MobileActionBar />
-          <SearchPalette />
+          <SiteSearch />
         </UIProvider>
       </RouterProvider>
     </MotionConfig>
