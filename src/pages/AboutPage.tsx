@@ -18,7 +18,7 @@ export function AboutPage() {
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]}
         eyebrow={`About ${BRAND.name}`}
         title="Guidance you can understand, and a person you can call"
-        lead="Secure Sarthi is an independent LIC insurance advisory. I help you choose the right plan, and I stay with you for payments, nominations, loans and claims."
+        lead="Secure Sarthi is an independent LIC insurance advisory in Bengaluru. I help you choose a plan and provide ongoing support with premium payments, nominations, policy loans and claims."
         aside={
           <div className="relative mx-auto h-[280px] w-full max-w-[460px] sm:h-[330px]" aria-hidden>
             <div className="absolute left-1/2 top-0 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#7fb4f4_0%,#a9cdf8_45%,#e2eefc_100%)] sm:h-[330px] sm:w-[330px]" />
@@ -36,6 +36,9 @@ export function AboutPage() {
               {ABOUT_STORY.map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              <a href={BRAND.googleMaps} className="inline-block font-semibold text-brand underline-offset-2 hover:underline">
+                Find Secure Sarthi on Google Maps
+              </a>
             </div>
           </div>
           <div>

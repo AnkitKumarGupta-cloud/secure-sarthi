@@ -179,15 +179,17 @@ export const absolute = (path: string) => `${SITE.url}${path === '/' ? '/' : pat
 export function jsonLd(meta: PageMeta): object[] {
   const out: object[] = []
   if (meta.path === '/') {
+    const agencyId = `${SITE.url}/#agency`
     out.push({
       '@context': 'https://schema.org',
       '@type': 'InsuranceAgency',
-      '@id': `${SITE.url}/#agency`,
+      '@id': agencyId,
       name: SITE.name,
       alternateName: BRAND.hindi,
       url: SITE.url,
       image: absolute(SITE.image),
       description: meta.description,
+      sameAs: [BRAND.googleMaps],
       telephone: BRAND.phone,
       email: BRAND.email,
       address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: 'IN' },
@@ -197,7 +199,15 @@ export function jsonLd(meta: PageMeta): object[] {
       ],
       knowsAbout: PLANS.map((p) => p.title),
     })
-    out.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, inLanguage: 'en-IN' })
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#site`,
+      url: SITE.url,
+      name: SITE.name,
+      publisher: { '@id': agencyId },
+      inLanguage: 'en-IN',
+    })
   }
   if (meta.crumbs.length > 1) {
     out.push({
