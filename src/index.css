@@ -116,6 +116,32 @@
     width: 100%;
     max-width: 1200px;
   }
+  /*
+    Soft wash that keeps the hero copy readable. On desktop it is anchored to where the 1200px column
+    starts, so the margin to the left of the text keeps its skyline and trees instead of fading to blank.
+  */
+  .hero-wash {
+    background: linear-gradient(
+      90deg,
+      rgb(244 249 255 / 0.94) 0%,
+      rgb(244 249 255 / 0.82) 32%,
+      rgb(244 249 255 / 0.2) 55%,
+      rgb(244 249 255 / 0) 70%
+    );
+  }
+  @media (min-width: 1024px) {
+    .hero-wash {
+      --col-left: max(40px, calc(50% - 600px));
+      background: linear-gradient(
+        90deg,
+        rgb(244 249 255 / 0.1) 0,
+        rgb(244 249 255 / 0.9) var(--col-left),
+        rgb(244 249 255 / 0.82) calc(var(--col-left) + 12%),
+        rgb(244 249 255 / 0.2) calc(var(--col-left) + 30%),
+        rgb(244 249 255 / 0) calc(var(--col-left) + 44%)
+      );
+    }
+  }
   .eyebrow {
     font-family: var(--font-display);
     font-weight: 650;

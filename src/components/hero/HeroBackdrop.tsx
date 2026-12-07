@@ -209,7 +209,7 @@ export function HeroBackdrop({ px, py }: { px: MotionValue<number>; py: MotionVa
         <Skyline layer="near" />
       </motion.div>
 
-      <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(90deg,rgba(244,249,255,0.94)_0%,rgba(244,249,255,0.82)_32%,rgba(244,249,255,0.2)_55%,rgba(244,249,255,0)_70%)] lg:w-[78%]" />
+      <div className="hero-wash absolute inset-y-0 left-0 w-full" />
       <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-white" />
     </div>
   )
