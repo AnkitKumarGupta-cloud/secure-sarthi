@@ -349,6 +349,450 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Claim status help', to: '/claims#claim-track' },
     ],
   },
+  {
+    slug: 'lic-premium-due-date-grace-period',
+    title: 'LIC Premium Due Date and Grace Period: What Happens If You Pay Late',
+    seoTitle: 'LIC Premium Due Date and Grace Period Explained',
+    description:
+      'How the LIC premium due date and grace period work, what happens if you pay late and how to avoid a lapse. Plain answers from an LIC agent in Bengaluru.',
+    category: 'Policy servicing',
+    published: '2026-12-07',
+    modified: '2026-12-07',
+    readMins: 4,
+    intro:
+      'Most LIC policies do not lapse because of one big mistake. They lapse because a due date slipped by. Knowing how the due date and the grace period work makes it easy to stay covered.',
+    sections: [
+      {
+        heading: 'How the due date works',
+        paragraphs: [
+          'Your due date comes from the date the policy started and the premium mode you chose: yearly, half-yearly, quarterly or monthly. It repeats on the same day of every period, and your premium receipt or policy schedule shows the next one.',
+          'Online payments can take a little while to show, so paying a few days early is safer than paying on the last evening.',
+        ],
+      },
+      {
+        heading: 'What the grace period gives you',
+        paragraphs: [
+          'If you miss the due date, LIC usually allows a grace period of 30 days for yearly, half-yearly and quarterly premiums, and 15 days for monthly premiums. Your policy document confirms the days for your plan.',
+          'During the grace period the policy normally stays in force and you pay the same premium, usually with no late fee. If the life assured were to die in this window, the claim is generally paid with the unpaid premium deducted. Treat that as the usual rule and check your own policy terms.',
+        ],
+      },
+      {
+        heading: 'What happens after the grace period',
+        paragraphs: [
+          'If the premium is still unpaid when the grace period ends, the policy lapses and the risk cover stops. If you had already paid premiums for the minimum period your plan requires, commonly three years for traditional plans, it may become paid-up instead. That keeps a reduced benefit and ends further premiums.',
+          'A lapsed policy can often be revived within the period in your policy terms, but you then pay the overdue premiums with interest.',
+        ],
+      },
+      {
+        heading: 'Simple ways to never miss it',
+        paragraphs: ['A few habits take care of almost every missed date.'],
+        points: [
+          'Set a calendar reminder a week before the due date.',
+          'Use an auto-debit mandate so the premium is collected on its own.',
+          'Choose a premium mode that matches when money reaches you, such as half-yearly or quarterly instead of yearly.',
+          'Keep your mobile number and email updated with LIC so reminders reach you.',
+          'Pay through a recognised route and keep the receipt.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is there a late fee within the grace period?',
+        a: 'Normally no. A late fee comes in when a policy has lapsed and is being revived. Your policy terms are the final word.',
+      },
+      {
+        q: 'Does the grace period apply to every LIC plan?',
+        a: 'Most regular-premium plans carry one. A single-premium policy has no later due dates, so it does not apply there. Your policy document shows the exact days.',
+      },
+      {
+        q: 'Can I change my premium mode to avoid missing payments?',
+        a: 'Often yes, usually from the next due date, and the premium amount changes with the mode. Ask your agent or the branch which options your plan allows.',
+      },
+    ],
+    related: [
+      { label: 'Revive a lapsed policy', to: '/blog/revive-lapsed-lic-policy' },
+      { label: 'Pay your premium online', to: '/blog/check-lic-policy-status-pay-premium-online' },
+    ],
+  },
+  {
+    slug: 'how-much-life-cover-do-i-need',
+    title: 'How Much Life Insurance Cover Do You Need? A Simple Way to Work It Out',
+    seoTitle: 'How Much Life Insurance Cover Do You Need?',
+    description:
+      'Work out how much life cover your family needs with a quick income rule and a step-by-step method, with a worked example. From an LIC agent in Bengaluru.',
+    category: 'Choosing a plan',
+    published: '2026-12-07',
+    modified: '2026-12-07',
+    readMins: 5,
+    intro:
+      'The right life cover is the amount that lets your family carry on as before if your income stops. It is a calculation, not a guess, and you can do the first version in ten minutes.',
+    sections: [
+      {
+        heading: 'The quick rule of thumb',
+        paragraphs: [
+          'A common starting point is a cover of 10 to 15 times your yearly income. For someone earning ₹8 lakh a year, that points to roughly ₹80 lakh to ₹1.2 crore.',
+          'The rule is easy to remember, but it ignores your loans, your children’s ages and what you have already saved, so use it only as a first estimate.',
+        ],
+      },
+      {
+        heading: 'A better method: add up what the family would need',
+        paragraphs: [
+          'Start with the yearly household expenses your income pays for. Then work through four steps.',
+        ],
+        points: [
+          'Multiply those expenses by the number of years your family would depend on you, for example until the children finish studying.',
+          'Add loans that would still be outstanding, such as a home or car loan.',
+          'Add big future goals, such as your children’s education and marriage.',
+          'Subtract savings, investments and any life cover you already have.',
+        ],
+      },
+      {
+        heading: 'A worked example',
+        paragraphs: [
+          'Take a family that spends ₹6 lakh a year and wants 15 years of support. That is ₹90 lakh. Add a ₹20 lakh home loan and ₹25 lakh for the children’s education, and the need is ₹1.35 crore. If the family already has ₹15 lakh in savings and existing cover, the extra cover needed is about ₹1.2 crore.',
+          'These figures are only an illustration. Costs rise with inflation, so round your own result up rather than down.',
+        ],
+      },
+      {
+        heading: 'Things that change the number',
+        paragraphs: ['Your situation moves the figure up or down.'],
+        points: [
+          'A second earner in the family can lower the cover needed.',
+          'Young children or a dependent parent raise it.',
+          'Cover for a homemaker is worth considering where the insurer allows it, because replacing their work has a real cost.',
+          'Review the number after marriage, a child, a new loan or a big pay rise.',
+        ],
+      },
+      {
+        heading: 'Choosing the plan after the number',
+        paragraphs: [
+          'Once you know the amount, pick the type of plan. A pure term plan gives the most cover for the premium. Endowment, money back and child plans combine cover with savings, so the same premium buys less cover. Many families take a term plan for protection and a savings plan for a particular goal.',
+          'For an illustrative premium at different covers, try the premium calculator on this site, then talk through the result with me.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is 10 times my income enough?',
+        a: 'It can be a reasonable minimum for a young earner with few loans. A family with a large loan or young children usually needs more, so run the longer calculation.',
+      },
+      {
+        q: 'Should I count my employer’s group cover?',
+        a: 'Treat it with caution. It usually ends when you leave the job, so many people do not rely on it fully.',
+      },
+      {
+        q: 'Can I increase my cover later?',
+        a: 'You can buy another policy later, but the premium then depends on your age and health at that time, so buying earlier is usually cheaper.',
+      },
+    ],
+    related: [
+      { label: 'Premium calculator', to: '/?section=calculator' },
+      { label: 'Compare LIC plans', to: '/plans' },
+      { label: 'Talk to me about your cover', to: '/contact' },
+    ],
+  },
+  {
+    slug: 'term-insurance-vs-endowment-plan',
+    title: 'Term Insurance vs Endowment Plan: Which One Suits You?',
+    seoTitle: 'Term Insurance vs Endowment Plan: Which to Choose',
+    description:
+      'Term insurance vs endowment plan in plain words: what each pays, how the premiums differ and who each one suits. From an LIC agent in Bengaluru.',
+    category: 'Choosing a plan',
+    published: '2026-12-07',
+    modified: '2026-12-07',
+    readMins: 5,
+    intro:
+      'Both protect your family, but they do different jobs. A term plan is built for cover, and an endowment plan mixes cover with a savings payout at the end. The right choice depends on which job you need done.',
+    sections: [
+      {
+        heading: 'What each one pays',
+        paragraphs: ['The difference starts with what happens if you live to the end of the term.'],
+        points: [
+          'Term plan: pays the sum assured to your family if you die during the term. If you live to the end, nothing is paid, unless you chose a variant that returns the premiums.',
+          'Endowment plan: pays on death during the term, and pays a maturity amount if you survive to the end. Bonuses or guaranteed additions may be added, depending on the plan.',
+        ],
+      },
+      {
+        heading: 'How the premium compares',
+        paragraphs: [
+          'A term plan costs much less for the same cover, because it pays out in only one situation. An endowment plan costs more because part of the premium builds the maturity benefit. For the same yearly premium, a term plan can often give several times the cover.',
+        ],
+      },
+      {
+        heading: 'Who each one suits',
+        paragraphs: [
+          'A term plan suits anyone whose family depends on their income, especially with loans or young children. It is the efficient way to buy a large cover.',
+          'An endowment plan suits someone who wants a disciplined, low-risk way to build a fixed sum for a goal, and who is comfortable with modest returns and a long commitment.',
+        ],
+      },
+      {
+        heading: 'Using both',
+        paragraphs: [
+          'You do not have to choose only one. A common approach is to buy enough term cover to protect the family first, then add an endowment or money back plan for a specific goal such as a child’s education.',
+          'What to avoid is buying a savings plan and treating its small cover as enough protection. Work out the cover you need first, then decide how much goes into savings.',
+        ],
+      },
+      {
+        heading: 'Questions to ask yourself',
+        paragraphs: ['Your answers usually point to the right mix.'],
+        points: [
+          'Who depends on my income, and for how long?',
+          'How much cover would they need if my income stopped?',
+          'Do I want a payout if I live to the end of the term?',
+          'Can I commit to paying premiums for the whole term?',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is the maturity amount in an endowment plan guaranteed?',
+        a: 'It depends on the plan. Some plans give guaranteed benefits, while others add bonuses that are not guaranteed. The plan brochure shows which parts are which.',
+      },
+      {
+        q: 'Does LIC offer term plans?',
+        a: 'Yes, LIC offers term plans as well as savings plans. Ask me which one fits your age, health and budget.',
+      },
+      {
+        q: 'What if I already have an endowment policy?',
+        a: 'Keep it if it still serves its goal, and check whether your total cover is enough. You can add a term plan alongside it instead of replacing it.',
+      },
+    ],
+    related: [
+      { label: 'LIC endowment plans', to: '/plans/endowment' },
+      { label: 'How much cover do you need?', to: '/blog/how-much-life-cover-do-i-need' },
+      { label: 'Premium calculator', to: '/?section=calculator' },
+    ],
+  },
+  {
+    slug: 'lic-surrender-value-explained',
+    title: 'LIC Surrender Value: What You Get If You Stop a Policy Early',
+    seoTitle: 'LIC Surrender Value Explained: What You Get',
+    description:
+      'What LIC surrender value is, when a policy qualifies, how the amount is worked out and the options to try first. Plain answers from an LIC agent in Bengaluru.',
+    category: 'Policy servicing',
+    published: '2026-12-07',
+    modified: '2026-12-07',
+    readMins: 5,
+    intro:
+      'Surrendering means ending your policy before it matures and taking whatever payout the plan allows. It is a one-way step, so it pays to understand the number and the alternatives first.',
+    sections: [
+      {
+        heading: 'What surrender value is',
+        paragraphs: [
+          'Surrender value is the amount LIC pays if you end a policy early, at your own request. It is usually lower than the premiums you have paid, especially in the early years, because part of each premium has already gone to cover and costs.',
+          'Once you surrender, the policy ends. The life cover stops and the maturity and other future benefits are gone.',
+        ],
+      },
+      {
+        heading: 'When a policy qualifies',
+        paragraphs: [
+          'Most traditional plans need premiums to have been paid for a minimum period, commonly the first three years, before a surrender value is payable. Some plans differ, and single-premium plans have their own rules, so your policy document is the final word.',
+          'A policy that has not reached that point usually has no surrender value yet.',
+        ],
+      },
+      {
+        heading: 'How the amount is worked out',
+        paragraphs: [
+          'Two figures come into it. The guaranteed surrender value is a set share of the premiums you have paid. It usually leaves out the first year’s premium, taxes and any rider premiums, and the share rises the longer the policy has run.',
+          'LIC may also offer a special surrender value, which is worked out from the benefits the policy has built up, including bonuses on plans that pay them. You are generally paid the higher of the two.',
+          'IRDAI revised the surrender value rules in 2024, so newer policies can have better values than older ones. LIC can give the exact figure for your policy and date.',
+        ],
+      },
+      {
+        heading: 'Options to look at first',
+        paragraphs: ['Surrender is often not the only way to solve the problem you have.'],
+        points: [
+          'Take a loan against the policy if you only need cash for a while. The policy and its cover stay in place.',
+          'Change the premium mode if the problem is cash flow and not the policy itself.',
+          'Make the policy paid-up if you can stop paying but want to keep a reduced benefit.',
+          'Compare what you would lose, mainly the life cover and the maturity benefit, with what you would gain.',
+        ],
+      },
+      {
+        heading: 'How to apply',
+        paragraphs: ['If you decide to go ahead, the steps are short.'],
+        points: [
+          'Ask for a surrender value quotation for the date you have in mind.',
+          'Submit the surrender request with the original policy bond, your ID proof and bank details.',
+          'Check the amount before you sign, and keep the acknowledgement.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Will I get back all the premiums I paid?',
+        a: 'Usually not. In the early years the surrender value is only part of what you paid, and it grows the longer the policy runs.',
+      },
+      {
+        q: 'Is it better to surrender or to keep paying?',
+        a: 'It depends on your goal and how long the policy has left. A policy close to maturity is often worth keeping, while one that no longer fits your needs deserves a proper review. I can go through the figures with you.',
+      },
+      {
+        q: 'Can I surrender a pension or child plan?',
+        a: 'The rules differ by plan, and some plans limit early exit. Check your policy terms or ask the branch.',
+      },
+    ],
+    related: [
+      { label: 'Loan against your policy', to: '/blog/lic-loan-against-policy' },
+      { label: 'Revive a lapsed policy', to: '/blog/revive-lapsed-lic-policy' },
+      { label: 'Talk to me about your policy', to: '/contact' },
+    ],
+  },
+  {
+    slug: 'documents-needed-to-buy-lic-policy',
+    title: 'Documents Needed to Buy an LIC Policy: A Simple Checklist',
+    seoTitle: 'Documents Needed to Buy an LIC Policy: Checklist',
+    description:
+      'The documents you usually need to buy an LIC policy: age, identity and address proof, photos, bank details and income proof. A checklist from an LIC agent in Bengaluru.',
+    category: 'Choosing a plan',
+    published: '2026-12-07',
+    modified: '2026-12-07',
+    readMins: 4,
+    intro:
+      'Having the papers ready is what makes buying a policy quick. The exact list depends on the plan, your age and the cover you choose, but most buyers need the same few things.',
+    sections: [
+      {
+        heading: 'The basic documents',
+        paragraphs: ['Keep these ready before you apply.'],
+        points: [
+          'A filled and signed proposal form, with every answer true and complete.',
+          'Proof of age, such as a birth certificate, school leaving certificate or passport.',
+          'Proof of identity, such as Aadhaar, PAN card, passport or voter ID.',
+          'Proof of address, such as Aadhaar, passport or a recent utility bill.',
+          'Recent passport-size photographs.',
+          'Bank account details, with a cancelled cheque or a passbook page, for premium payments and later payouts.',
+          'Your PAN, or Form 60 if you do not have one.',
+        ],
+      },
+      {
+        heading: 'Extra papers for a larger cover',
+        paragraphs: [
+          'For a higher sum assured, LIC may ask for proof of income, such as salary slips, bank statements or income tax returns, to show that the cover matches your earnings. Self-employed buyers usually show returns or business accounts.',
+          'Some policies also need medical reports. Whether you need a test depends on your age, the cover and your answers about your health.',
+        ],
+      },
+      {
+        heading: 'KYC today',
+        paragraphs: [
+          'Many buyers complete KYC with Aadhaar-based verification or the central KYC record instead of paper copies, which makes the process faster. Ask what is accepted in your case.',
+        ],
+      },
+      {
+        heading: 'Details that must match everywhere',
+        paragraphs: [
+          'Name, date of birth and address should be spelt the same on every document. A small mismatch can delay the policy or cause trouble at claim time, so fix errors before you apply.',
+          'Write the nominee’s full name, date of birth and relationship carefully, because that is who LIC will pay. You can change it later if life changes.',
+        ],
+      },
+      {
+        heading: 'Before you sign',
+        paragraphs: ['A few minutes here prevents most regrets.'],
+        points: [
+          'Read the benefit illustration and the brochure, not just the summary.',
+          'Answer the health and habit questions honestly, since wrong answers can put a claim at risk.',
+          'Check the premium, the term and the due dates on the proposal.',
+          'Note the free-look period, commonly 15 to 30 days after you receive the policy. Your policy document states it.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I buy a policy without a PAN card?',
+        a: 'Often yes, with Form 60, but PAN may be needed for larger premiums or payouts. Ask before you apply.',
+      },
+      {
+        q: 'Do I need a medical test?',
+        a: 'Not always. It depends on your age, the sum assured and your health answers. LIC tells you if a test is required.',
+      },
+      {
+        q: 'Can I buy a policy for my child?',
+        a: 'Yes, a parent or guardian can propose a policy on a child’s life under child plans. You will need the child’s age proof and your own identity, address and bank documents.',
+      },
+    ],
+    related: [
+      { label: 'Change the nominee', to: '/blog/change-nominee-lic-policy' },
+      { label: 'Compare LIC plans', to: '/plans' },
+      { label: 'Talk to me', to: '/contact' },
+    ],
+  },
+  {
+    slug: 'lic-maturity-claim-process',
+    title: 'LIC Maturity Claim: Documents, Steps and How Long It Takes',
+    seoTitle: 'LIC Maturity Claim: Documents, Steps and Time',
+    description:
+      'How to claim your LIC maturity amount: what to do before the maturity date, the documents to submit and how the payment reaches your bank. From an LIC agent in Bengaluru.',
+    category: 'Claims',
+    published: '2026-12-07',
+    modified: '2026-12-07',
+    readMins: 5,
+    intro:
+      'A maturity claim is the happy kind of claim, when the policy ends and the money is due to you. A little preparation before the date means the payment arrives without chasing.',
+    sections: [
+      {
+        heading: 'Know your maturity date',
+        paragraphs: [
+          'The policy schedule shows the date of maturity, and the payout normally falls due on that date. Put it on your calendar a few months ahead, especially for a policy bought many years ago.',
+          'LIC usually sends an intimation and a discharge form some months before the date, but letters can go to an old address, so do not wait for one to arrive.',
+        ],
+      },
+      {
+        heading: 'Get these ready early',
+        paragraphs: ['Most maturity claims need the same short list.'],
+        points: [
+          'Your policy number and the original policy bond. If it is lost, ask the branch about a duplicate or an indemnity bond.',
+          'The signed discharge voucher, which is LIC’s form for the maturity payment.',
+          'Your identity and address proof, and a recent photograph if asked.',
+          'Bank details, with a cancelled cheque or the first page of the passbook, so the money goes to the right account.',
+          'Your PAN, if LIC asks for it for the payout.',
+        ],
+      },
+      {
+        heading: 'The steps',
+        paragraphs: ['The process is short when the papers are complete.'],
+        points: [
+          'Check the policy status and the exact amount due with the servicing branch or your agent.',
+          'Fill in the discharge voucher and attach the documents.',
+          'Submit them at the servicing branch, or through any digital route LIC offers for your policy, before the maturity date.',
+          'Keep the acknowledgement.',
+          'Watch your bank account on and after the maturity date.',
+        ],
+      },
+      {
+        heading: 'How the money reaches you',
+        paragraphs: [
+          'Payment is normally made by direct transfer to the bank account you give, so the account should be active and in the policyholder’s name. Insurers are expected to pay a maturity amount on time, and if a delay is on LIC’s side, interest is generally due for the delay under IRDAI rules. Ask for the details if that happens.',
+        ],
+      },
+      {
+        heading: 'If something goes wrong',
+        paragraphs: ['Keep every receipt and reply, then move up one step at a time.'],
+        points: [
+          'Ask the branch for the reason for the delay in writing.',
+          'Escalate to the branch manager and then to LIC’s grievance channel.',
+          'If it is still unresolved, you can approach the Insurance Ombudsman.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long does a maturity claim take?',
+        a: 'When the papers are complete and submitted on time, payment is usually made on or soon after the maturity date. Missing or mismatched documents are the common reason for delay.',
+      },
+      {
+        q: 'What if I lose the policy bond?',
+        a: 'Tell the branch at once. LIC can issue a duplicate policy document or ask for an indemnity form, and this takes longer, so start early.',
+      },
+      {
+        q: 'Can the nominee claim the maturity amount?',
+        a: 'The nominee’s role starts after the policyholder’s death. If the policyholder is alive at maturity, the payment goes to the policyholder.',
+      },
+    ],
+    related: [
+      { label: 'How to make an LIC claim', to: '/claims#claim-process' },
+      { label: 'Claim documents checklist', to: '/claims#claim-documents' },
+      { label: 'Claim status help', to: '/claims#claim-track' },
+    ],
+  },
 ]
 
 export const findPost = (slug: string) => BLOG_POSTS.find((p) => p.slug === slug)
