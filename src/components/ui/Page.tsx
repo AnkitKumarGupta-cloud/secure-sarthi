@@ -88,7 +88,7 @@ export function SectionHeading({
   )
 }
 
-/** A full-width content band with the shared 1200px column. */
+/** A full-width content band with the shared content column (--wrap-max in index.css). */
 export function Band({
   id,
   children,

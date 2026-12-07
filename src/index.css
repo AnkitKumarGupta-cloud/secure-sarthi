@@ -12,7 +12,7 @@
 @tailwind utilities;
 
 /*
-  Layout: full-bleed colour bands, each with a centred 1200px column.
+  Layout: full-bleed colour bands, each with a centred column (see --wrap-max).
   The hero splits into copy (left) and a live 3D shield over an Indian city skyline (right).
   The page commits to one bright, daylight look, so there is no dark theme.
 */
@@ -40,6 +40,8 @@
   --font-script: 'Kaushan Script', 'Brush Script MT', 'Segoe Script', cursive;
   --font-deva: 'Anek Devanagari Logo', 'Anek Devanagari', 'Mukta', 'Noto Sans Devanagari', sans-serif;
   --header-h: 64px;
+  /* Width of the centred content column: 1200px on small laptops, widening with the screen up to 1440px. */
+  --wrap-max: clamp(1200px, 92vw, 1440px);
   color-scheme: light;
 }
 
@@ -114,10 +116,10 @@
   .wrap {
     margin-inline: auto;
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--wrap-max);
   }
   /*
-    Soft wash that keeps the hero copy readable. On desktop it is anchored to where the 1200px column
+    Soft wash that keeps the hero copy readable. On desktop it is anchored to where the content column
     starts, so the margin to the left of the text keeps its skyline and trees instead of fading to blank.
   */
   .hero-wash {
@@ -131,7 +133,7 @@
   }
   @media (min-width: 1024px) {
     .hero-wash {
-      --col-left: max(40px, calc(50% - 600px));
+      --col-left: max(40px, calc(50% - var(--wrap-max) / 2));
       background: linear-gradient(
         90deg,
         rgb(244 249 255 / 0.1) 0,

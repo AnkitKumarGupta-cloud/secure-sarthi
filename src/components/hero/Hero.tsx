@@ -50,14 +50,14 @@ export function Hero() {
               custom={1}
               variants={intro}
               id="hero-title"
-              className="mt-4 text-[2.5rem] font-[760] leading-[1.04] text-ink min-[400px]:text-[2.75rem] sm:text-[3.3rem] lg:text-[3.15rem] xl:text-[3.45rem]"
+              className="mt-4 text-[2.5rem] font-[760] leading-[1.04] text-ink min-[400px]:text-[2.75rem] sm:text-[3.3rem] lg:text-[3.15rem] xl:text-[3.45rem] min-[1440px]:text-[3.9rem]"
             >
               LIC Insurance Advice <span className="sm:block">from an LIC Agent in Bengaluru</span>
             </motion.h1>
             <motion.p
               custom={2}
               variants={intro}
-              className="mt-5 max-w-[31rem] text-[1.08rem] leading-[1.6] text-ink-soft sm:text-[1.16rem]"
+              className="mt-5 max-w-[31rem] text-[1.08rem] leading-[1.6] text-ink-soft sm:text-[1.16rem] min-[1440px]:max-w-[35rem] min-[1440px]:text-[1.28rem]"
             >
               With {BRAND.name}, you get an authorized LIC agent who explains your options, helps you choose and stays with you long after the policy is issued.
             </motion.p>
@@ -89,7 +89,7 @@ export function Hero() {
             </motion.ul>
           </motion.div>
 
-          <div className="relative -mx-4 h-[360px] min-[400px]:h-[390px] sm:mx-0 sm:h-[460px] lg:h-[560px]">
+          <div className="relative -mx-4 h-[360px] min-[400px]:h-[390px] sm:mx-0 sm:h-[460px] lg:h-[560px] min-[1440px]:h-[620px]">
             <HeroStage px={px} py={py} />
             <p className="pointer-events-none absolute bottom-[2%] left-1/2 z-20 -translate-x-1/2 w-max max-w-[94%] rounded-full bg-white/85 px-5 py-1.5 text-center font-script text-[1rem] leading-tight text-ink shadow-card ring-1 ring-ink/[0.06] backdrop-blur-sm sm:text-[1.3rem]">
               {BRAND.tagline}
