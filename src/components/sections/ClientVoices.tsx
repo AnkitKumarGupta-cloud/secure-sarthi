@@ -1,4 +1,4 @@
-import { Quote } from 'lucide-react'
+import { Quote, Star } from 'lucide-react'
 import { BRAND } from '../../data/content'
 import { TESTIMONIALS } from '../../data/siteContent'
 import { SectionHeading } from '../ui/Page'
@@ -13,7 +13,7 @@ export function ClientVoices() {
           <SectionHeading
             eyebrow="Client words"
             title={has ? 'What my clients say' : 'Already a client? Tell me how it went'}
-            intro={has ? undefined : 'I only show real words from real clients, and only with their permission. If I have helped you, I would be glad to hear from you.'}
+            intro={has ? undefined : 'If I have helped you choose, service or claim a policy, a short Google review would mean a great deal. It also helps other families in Bengaluru find honest LIC advice.'}
           />
           {has ? (
             <StaggerUl className="mt-8 grid gap-4 md:grid-cols-3">
@@ -30,12 +30,14 @@ export function ClientVoices() {
             </StaggerUl>
           ) : (
             <a
-              href={`${BRAND.whatsapp}?text=${encodeURIComponent('Hi, I would like to share my experience as a client.')}`}
+              href={BRAND.googleReview}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex h-[52px] items-center rounded-full bg-ink px-6 font-display font-semibold text-white transition hover:bg-brand-deep"
+              className="mt-6 inline-flex h-[52px] items-center gap-2.5 rounded-full bg-ink px-6 font-display font-semibold text-white transition hover:bg-brand-deep"
             >
-              Share your experience on WhatsApp
+              <Star className="h-5 w-5 fill-gold text-gold" aria-hidden />
+              Write a Google review
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
           )}
         </div>

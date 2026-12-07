@@ -33,6 +33,7 @@ export const BRAND = {
   phoneHref: 'tel:+918660813472',
   whatsapp: 'https://wa.me/918660813472',
   googleMaps: 'https://www.google.com/maps/place/Secure+Sarthi/data=!4m2!3m1!1s0x0:0xfc337605854c021f',
+  googleReview: 'https://g.page/r/CR8CTIUFdjP8EBM/review',
   disclaimer:
     'Secure Sarthi is an independent LIC insurance advisory service. I am an authorized LIC agent, not an employee of LIC, and this website is not an official LIC platform.',
 }
